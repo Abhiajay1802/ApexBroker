@@ -1,0 +1,136 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-deep: #070B14;
+    --bg-surface: #0B1220;
+    --card: #111827;
+    --card-raised: #172033;
+    --card-muted: #1B263B;
+    --border-soft: rgba(148, 163, 184, 0.12);
+    --shadow-elevated: 0 18px 45px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  html {
+    background: var(--bg-deep);
+  }
+
+  body {
+    @apply text-slate-100 font-sans selection:bg-emerald-500/20;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.08), transparent 28rem),
+      linear-gradient(135deg, #070B14 0%, #0B1220 42%, #111827 100%);
+    font-weight: 450;
+    letter-spacing: 0;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: 0;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.88), rgba(23, 32, 51, 0.72));
+  backdrop-filter: blur(14px) saturate(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(110%);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-elevated);
+}
+
+.glass-panel-hover {
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-panel-hover:hover,
+.glass-panel:hover {
+  border-color: rgba(59, 130, 246, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(59, 130, 246, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.rounded-2xl,
+.rounded-3xl {
+  border-radius: 8px;
+}
+
+.glow-green {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+}
+
+.glow-red {
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
+}
+
+.sidebar-section,
+.market-status {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.market-row {
+  min-height: 34px;
+}
+
+.price-flash-up {
+  background: rgba(16, 185, 129, 0.11);
+  box-shadow: inset 2px 0 0 rgba(16, 185, 129, 0.65);
+}
+
+.price-flash-down {
+  background: rgba(239, 68, 68, 0.1);
+  box-shadow: inset 2px 0 0 rgba(239, 68, 68, 0.65);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@keyframes signalPulse {
+  0%, 100% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 0 rgba(16, 185, 129, 0));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.28));
+  }
+}
+
+.live-indicator {
+  animation: signalPulse 2.4s infinite ease-in-out;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
