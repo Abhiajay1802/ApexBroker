@@ -3,6 +3,7 @@ import { checkMockMode } from '../config/db.js';
 import { mockUsers, mockUsersById, createMockUser } from './mockDbStore.js';
 import { getAllStocks } from './stockService.js';
 import { INITIAL_VIRTUAL_CASH, formatINR } from '../config/currency.js';
+import bcrypt from 'bcryptjs';
 
 export const registerUser = async (email, password) => {
   const normalizedEmail = email.toLowerCase().trim();
